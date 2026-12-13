@@ -54,18 +54,33 @@ console.log(picked); // 한 건, 고른 용도와 일치해야 함
   - 이동식 디스크: 드라이브 최상위 `NPKI` 폴더
   - `.pfx`/`.p12` 파일만 있는 경우: `브라우저` 탭의 `인증서 찾기`로 불러오기 가능. 브라우저에 인증서가 저장되므로 사용자 동의 후 사용자가 직접 진행
 
-## 3. 비밀번호 입력
+## 3. 비밀번호 입력 (인라인 자동완성 제안으로만)
+
+**금지:** 인증서 비밀번호 칸에 `passwordManager.fillItemField` 사용 금지. 값은 들어가지만 인증서 선택창이 `확인` 전에 저절로 닫히고 `127.0.0.1` 서명 요청도 나가지 않음(2회 연속 실패 관찰). `locator.fill`/`type`으로 직접 입력하는 것도 금지.
+
+**사용 방법:** 비밀번호 칸을 클릭해 Aside Vault 인라인 제안을 띄우고, 제안 목록에서 인증서 항목 버튼을 클릭.
+
+- **탭을 앞으로 가져온 뒤 진행:** 백그라운드 탭에서는 칸을 클릭해도 자동완성 제안이 뜨지 않음(국민연금 EDI에서 확인). 칸 클릭 전에 `await page.bringToFront()`
 
 ```js
-const acct = (await passwordManager.listAccounts()).find(a => a.available && a.isInitialized);
-const items = await passwordManager.listItems(acct.pwmAccountId, { text: 'hometax', category: 'login' });
-console.log(items.map(i => [i.itemId, i.title, i.username])); // 제목에 '인증서'가 들어간 항목 선택
-await passwordManager.fillItemField(page, acct.pwmAccountId, '<itemId>', { field: 'password', ref: '<최신 스냅샷의 비밀번호 칸 ref>' });
+const ml = page.frames().find(f => f.url().includes('ML4Web/Child.html'));
+await ml.getByPlaceholder('가상키보드를 사용하면 안전하게 보호됩니다.').click(); // 비밀번호 칸 클릭
+const s = await snapshot(page, { interactive: true });
+console.log(s.diff);
+// iframe [origin="Aside Vault"] > dialog "Aside 인라인 제안" 안에서
+// 제목에 '인증서'가 들어간 버튼(예: "저장된 로그인 정보 홈택스 인증서 로그인 채우기")의 ref를 찾아 클릭
+await page.locator('<인증서 항목 제안 버튼 ref>').click();
+const s2 = await snapshot(page, { interactive: true });
+console.log(s2.diff); // 제안창만 사라지고 인증서 선택창(확인 버튼)은 그대로 남아 있어야 함
 ```
 
+- 제안 클릭 후 인증서 선택창이 남아 있는지 확인하고 바로 4단계로 진행. 선택창이 닫혔으면 1단계부터 다시
+- 제안 목록이 안 뜨면 비밀번호 칸을 한 번 더 클릭. 그래도 없으면 `fillItemField`로 우회하지 말고 `handOff`
+- 저장 항목 확인이 필요하면 `passwordManager.listItems`로 제목만 조회(값 조회 금지)
 - 아이디 로그인 항목(사용자명이 있는 항목)과 인증서 항목을 혼동하지 않음
 - 저장 항목 없음: 채팅으로 비밀번호를 묻지 않음. `handOff(page, { reason })`로 탭을 넘기고 턴 종료. 사용자가 응답할 수 없는 실행(예약 작업, 하위 에이전트)이면 중단하고 사유 보고
-- 자동완성 제안이 떠도 `Escape` 금지(인증서 선택창까지 닫힘). 제안은 그대로 두고 `확인` 클릭
+- 자동완성 제안을 닫으려고 `Escape` 누르기 금지(인증서 선택창까지 닫힘)
+- `확인` 클릭이 "Element is not visible" 오류를 내도 로그인이 진행됐을 수 있음. 재클릭 전에 새 스냅샷으로 팝업·메뉴 변화를 먼저 확인
 
 ## 4. 확인 클릭과 성공 확인
 
