@@ -11,7 +11,7 @@
 
 ## 준비물
 
-- [kofind-submit](https://github.com/minsooparkk/kofind-submit) 스킬과 그 준비물. 자료제출은 KOfind에서 제출기관 `중기부_중기현황시스템`으로 진행
+- [kofind-submit](../kofind-submit) 스킬과 그 준비물. 자료제출은 KOfind에서 제출기관 `중기부_중기현황시스템`으로 진행
 - 고객의 사업자등록번호, 법인이면 결산월
 
 ## 사용 예

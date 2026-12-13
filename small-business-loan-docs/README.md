@@ -14,7 +14,7 @@
 
 ## 함께 쓰는 스킬
 
-- [kofind-submit](https://github.com/minsooparkk/kofind-submit): 기관이 KOfind 전송으로 자료를 받을 때 사용
+- [kofind-submit](../kofind-submit): 기관이 KOfind 전송으로 자료를 받을 때 사용
 
 ## 파일
 

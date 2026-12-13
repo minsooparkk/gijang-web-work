@@ -22,8 +22,8 @@
 
 ## 함께 쓰는 스킬
 
-- [sme-certificate-filing](https://github.com/minsooparkk/sme-certificate-filing): 중소기업확인서 자료제출이 이 스킬의 절차를 사용
-- [small-business-loan-docs](https://github.com/minsooparkk/small-business-loan-docs): 대출 기관이 KOfind 전송을 요구할 때 사용
+- [sme-certificate-filing](../sme-certificate-filing): 중소기업확인서 자료제출이 이 스킬의 절차를 사용
+- [small-business-loan-docs](../small-business-loan-docs): 대출 기관이 KOfind 전송을 요구할 때 사용
 
 ## 파일
 

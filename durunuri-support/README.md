@@ -4,7 +4,7 @@
 
 ## 준비물
 
-- 토탈서비스 로그인: [comwel-total-login](https://github.com/minsooparkk/comwel-total-login) 스킬
+- 토탈서비스 로그인: [comwel-total-login](../comwel-total-login) 스킬
 - 사무대행으로 신청하려면 해당 사업장의 보험사무 위임. 위임이 없으면 스킬은 고객이 직접 신청할 화면 경로와 입력값을 정리
 - 브라우저 창 가로 1600px 이상
 
