@@ -12,6 +12,13 @@
 | [nhis-edi-login](nhis-edi-login) | 국민건강보험공단 EDI | 사업장 공동인증서 로그인, 키보드보안 멈춤 우회 |
 | [nps-edi-login](nps-edi-login) | 국민연금 EDI | 사업장 공동인증서 로그인, 인증서 목록 미표시 진단 |
 
+## 신고 준비
+
+| 스킬 | 사이트 | 하는 일 |
+|---|---|---|
+| [wehago-web-vat](wehago-web-vat) | WEHAGO T 웹(Smart A 10) | 부가가치세 신고 준비: 수집 자료 계정·공제 정리, 홈택스 대조, 신고서 마감, 전자신고 파일 제작 |
+| [wehago-web-withholding-tax](wehago-web-withholding-tax) | WEHAGO T 웹(Smart A 10) | 매월 원천세 신고 준비: 급여·사업소득 입력, 4대보험 대조, 신고서 마감, 전자신고 파일 제작 |
+
 ## 자료제출·지원금·서류
 
 | 스킬 | 사이트 | 하는 일 |
@@ -27,6 +34,8 @@
 - durunuri-support: 토탈서비스 로그인에 comwel-total-login 사용
 - sme-certificate-filing: 자료제출에 kofind-submit 사용
 - small-business-loan-docs: 기관이 KOfind 전송을 요구하면 kofind-submit 사용
+- wehago-web-vat: 로그인에 wehago-login, hometax-login 사용
+- wehago-web-withholding-tax: 로그인에 wehago-login, hometax-login, nhis-edi-login, nps-edi-login 사용
 
 ## 설치
 
