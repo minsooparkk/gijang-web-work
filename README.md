@@ -11,6 +11,7 @@
 | [comwel-total-login](comwel-total-login) | 근로복지공단 고용·산재보험 토탈서비스 | 사업자 공동인증서 로그인, 실패 원인 진단 |
 | [nhis-edi-login](nhis-edi-login) | 국민건강보험공단 EDI | 사업장 공동인증서 로그인, 키보드보안 멈춤 우회 |
 | [nps-edi-login](nps-edi-login) | 국민연금 EDI | 사업장 공동인증서 로그인, 인증서 목록 미표시 진단 |
+| [vault-click-login](vault-click-login) | 보안 프로그램이 걸린 사이트 공통 | Vault 비밀번호 입력 방식 선택(자동 채우기 명령 또는 칸 클릭 후 제안 선택), 막힐 때 기준 |
 
 ## 신고 준비
 
@@ -31,6 +32,7 @@
 
 ## 스킬 사이 연결
 
+- hometax-login, comwel-total-login, nhis-edi-login, nps-edi-login, wehago-login: 비밀번호 입력에 vault-click-login 사용
 - durunuri-support: 토탈서비스 로그인에 comwel-total-login 사용
 - sme-certificate-filing: 자료제출에 kofind-submit 사용
 - small-business-loan-docs: 기관이 KOfind 전송을 요구하면 kofind-submit 사용
@@ -45,6 +47,6 @@
 
 ## 공통 주의
 
-- 인증서 비밀번호와 로그인 비밀번호는 Aside Vault 자동완성으로만 입력
+- 인증서 비밀번호와 로그인 비밀번호는 Aside Vault 자동완성으로만 입력. 인증서 암호창은 칸 클릭 후 제안 선택으로만(vault-click-login)
 - 신고·전송·신청처럼 밖으로 나가는 마지막 단계는 요청에 명시된 경우에만 진행
 - 화면 경로와 지원 요건은 바뀔 수 있음. 스킬 내용과 실제 화면이 다르면 실제 화면 기준
